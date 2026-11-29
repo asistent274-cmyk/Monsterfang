@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monsterfang</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#101a2b;--panel:#1b2940;--ink:#eef2f7;--mute:#9fb0c8;--mint:#5ee0b0;--sun:#ffd166;--rose:#ef476f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka',system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:14px}
+h1{font-size:28px;margin:6px 0 2px}
+p{margin:6px 0;line-height:1.4}
+.mute{color:var(--mute)}
+.card{background:var(--panel);border-radius:18px;padding:12px;margin:10px 0}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1;min-width:0}
+.bar{height:10px;background:var(--track,#0b1220);border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--mint);transition:width .4s}
+.bar i.low{background:var(--rose)}
+button{font:inherit;font-weight:600;border:0;border-radius:14px;padding:13px 14px;background:var(--mint);color:#06281e;min-height:48px;width:100%}
+button.alt{background:var(--alt,#2a3d5c);color:var(--ink)}
+button.warn{background:var(--sun);color:#3a2b00}
+button:disabled{opacity:.4}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stage{display:flex;justify-content:space-between;align-items:flex-end;margin:6px 0}
+.stage svg{width:120px;height:120px}
+.log{min-height:48px;font-size:15px}
+.pick{display:grid;gap:8px}
+.pick button{display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--ink);text-align:left}
+.pick svg{width:56px;height:56px}
+.tag{font-size:12px;color:var(--mute)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:4px}
+.stats b{color:var(--sun)}
+.cv{height:230px;border-radius:18px;background:linear-gradient(var(--s1,#1b2e4a),var(--s2,#101a2b));overflow:hidden;margin:6px 0}
+.cv canvas{width:100%!important;height:100%!important;display:block}
+.coins{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border-radius:999px;padding:6px 12px;font-weight:600;color:var(--sun)}
+.coins i{width:16px;height:16px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 3px #e0a92f}
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--sun);color:#3a2b00;padding:10px 16px;border-radius:14px;font-weight:600;z-index:50;max-width:90vw;text-align:center;box-shadow:0 6px 20px #0008;display:none}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px}
+.kv span{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><p style="padding:14px">Spiel lädt …</p></main>
+<noscript><p style="padding:14px;color:#ef476f">JavaScript ist in deinem Browser ausgeschaltet. Schalte es für diese Seite ein (Website-Einstellungen) oder öffne den Link in Chrome.</p></noscript>
+<script>setTimeout(function(){try{var a=document.getElementById("app");if(a&&a.textContent.indexOf("Spiel lädt")>-1){a.innerHTML='<p style="padding:14px;color:#ef476f">'+(window.__mf?"Das Spiel startet, bricht aber ab.":"Das Spiel-Skript startet nicht.")+'<br><br>Bitte schick mir diesen Text:<br>'+navigator.userAgent+'<br>readyState: '+document.readyState+'<br>THREE: '+(typeof THREE)+'</p>'}}catch(e){}},4000)</script>
+<script>window.onerror=function(m,s,l){var a=document.getElementById("app");if(a)a.innerHTML="<p style=\"padding:14px;color:#ef476f\">Fehler: "+m+" (Zeile "+l+")</p>"}function gjsFail(){var a=document.getElementById("app");if(a)a.innerHTML="<p style=\"padding:14px;color:#ef476f\">game.js konnte nicht geladen werden. Prüfe, ob die Datei game.js im Repository liegt.</p>"}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js?v=7" onerror="gjsFail()"></script>
+</body>
+</html>
